@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sri Kabbalamma Temple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FFAF42;
+    --deep:#C44A00;
+    --muted:#f5f5f5;
+    --dark:#111;
+    --card:#fff;
+    --accent:#7EA0D4;
+    --max-width:1100px;
+    --saffron:#F4A340;
+    --timing-bg:#fff8ec;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;background:var(--muted);color:#222;line-height:1.45}
+  a{color:inherit;text-decoration:none}
+
+  /* Header */
+  .topbar{background:var(--card);border-bottom:2px solid #f9f4f4}
+  .container{max-width:var(--max-width);margin:0 auto;padding:0 16px}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{height:54px;width:54px;border-radius:8px;object-fit:cover}
+  .site-title{font-size:20px;color:var(--deep);font-weight:700}
+  .contact-mini{font-size:14px;text-align:right}
+  .contact-mini a{display:inline-block;margin-left:12px;color:var(--deep);font-weight:600}
+
+  /* Nav */
+  nav{background:#000; position:sticky; top:0; z-index:1000}
+  .nav-inner{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px}
+  .nav-inner a{color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer}
+  .nav-inner a.active{background:var(--orange);color:#000;font-weight:700}
+
+  /* Layout of "pages" */
+  .page{display:none;padding:30px 16px}
+  .page.active{display:block}
+
+  /* Hero / Slider */
+  .hero{position:relative;height:420px;background:#EFA75E;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slides{display:flex;height:100%;width:300%;transition:transform .7s ease}
+  .slide{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:40px;gap:30px}
+  .slide img{width:100%;height:300px;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .hero h1{font-size:34px;margin:0 0 10px;color:#000}
+  .hero p{margin:0 0 14px;color:#222}
+  .ctrl{background:#fff;padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;position:absolute;top:50%}
+
+  /* Main two-column layout */
+  main{max-width:var(--max-width);margin:30px auto;padding:0 16px}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+  @media (max-width:1000px){ .grid{grid-template-columns:1fr} .slide{grid-template-columns:1fr} .hero{height:360px} .slide img{height:220px} }
+
+  .card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .card h2{margin-top:0;color:var(--deep)}
+  .muted{color:#555;font-size:15px}
+
+  /* Compact timings on home */
+  .timing-box{background:var(--timing-bg);padding:18px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.06);margin-top:14px}
+  .day-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+  .day-chip{flex:0 0 auto;background:#fff;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.06);cursor:pointer;font-weight:700}
+  .day-chip.active{background:var(--saffron);color:#000;transform:translateY(-6px)}
+  .schedule-box{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+  .schedule-item{padding:10px 0;border-bottom:1px solid #eee}
+
+  /* Detailed puja page styles */
+  .timing-full{background:linear-gradient(180deg,#eaeff0,#e0dbdb);padding:20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+  .timing-full .day-strip{gap:10px}
+  .timing-full .day-chip{width:90px;height:90px;font-weight:700}
+  .timing-full .schedule-item{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #eee}
+
+  /* Gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  @media (max-width:700px){ .gallery-grid{grid-template-columns:repeat(2,1fr)} }
+  .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+  /* Contact full page */
+  .contact-hero{
+    background:url('https://www.kabbalamma.org/wp-content/uploads/2018/07/5e290105-d64c-4c5a-a581-f94e0ea1e898.jpg');
+    background-size:cover;background-position:center;padding:80px 0;position:relative;margin-top:20px;
+  }
+  .contact-overlay{background:rgba(0,0,0,0.45);width:100%;height:100%;padding:40px 20px}
+  .contact-form-wrap{max-width:1100px;margin:auto;color:white;display:flex;flex-direction:column;gap:20px}
+  .contact-heading{font-size:42px;font-weight:700;line-height:44px;margin-bottom:10px;color:white}
+  .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:flex-start}
+  .contact-form input,.contact-form textarea{width:100%;padding:12px;font-size:16px;border-radius:6px;border:none}
+  .contact-form textarea{height:150px}
+  .submit-btn{grid-column:1/3;background:var(--orange);color:#000;padding:12px 20px;border-radius:6px;border:none;font-weight:700;cursor:pointer}
+
+  .contact-details{background:var(--orange);padding:40px 20px;color:#000}
+  .map-frame{width:100%;height:260px;border-radius:8px;border:0;margin-top:20px}
+
+  /* Sidebar contact card (always visible) */
+  .sidebar-contact.card{position:sticky;top:84px}
+  .call-btn{display:inline-block;padding:10px 14px;background:var(--orange);color:#000;border-radius:8px;font-weight:700;margin-top:8px}
+
+  /* Footer */
+  footer{background:#000;color:#fff;padding:20px 0;margin-top:30px}
+  .footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .socials a{margin-left:10px;color:var(--orange)}
+
+  /* Floating WA / phone */
+  .float-wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;padding:14px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:999;display:flex;gap:10px;align-items:center;font-weight:700}
+  .float-phone{position:fixed;right:18px;bottom:82px;background:var(--deep);color:#fff;padding:12px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:999;font-weight:700}
+
+  .muted-small{font-size:13px;color:#666}
+  .center{text-align:center}
+  /* ===============================
+   FULL RESPONSIVE DESIGN
+   =============================== */
+
+/* Large Screens / Smart TV (≥1400px) */
+@media (min-width:1400px) {
+  body { font-size: 20px; }
+  .container { max-width: 1400px; }
+  .hero { height: 520px; }
+  .hero h1 { font-size: 50px; }
+  .hero p { font-size: 22px; }
+  .slide img { height: 360px; }
+}
+
+/* Tablets (≤1000px) */
+@media (max-width:1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  aside .sidebar-contact {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .slide {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .slide img {
+    margin: auto;
+    height: 240px;
+  }
+  .hero {
+    height: auto;
+    padding: 20px;
+  }
+}
+
+/* Mobile (≤600px) */
+@media (max-width:600px) {
+  .brand-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  .contact-mini {
+    text-align: center;
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .nav-inner a {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .slide img {
+    height: 200px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small mobile screens */
+@media (max-width:400px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 20px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+}
+
+/* Responsive contact form */
+@media (max-width:700px) {
+  .contact-hero {
+    padding: 40px 0;
+  }
+  .contact-heading {
+    font-size: 28px;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+  .submit-btn {
+    grid-column: 1 / 2;
+  }
+}
+
+/* Map responsiveness */
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Floating buttons responsive */
+@media (max-width:500px) {
+  .float-wa,
+  .float-phone {
+    right: 12px;
+    padding: 10px 12px;
+  }
+  .float-phone {
+    bottom: 70px;
+  }
+}
+
+/* Mobile grid fix */
+@media (max-width:600px) {
+  .page { padding: 20px 10px; }
+  .card { padding: 16px; }
+  h2 { font-size: 20px; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- TOP -->
+  <div class="topbar">
+    <div class="container brand-row">
+      <div class="logo" style="gap:10px">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.bK77I01o1AczYvewqqopZwHaF8?rs=1&pid=ImgDetMain&o=7" alt="Kabbalamma">
+        <div>
+          <div class="site-title">Sri Kabbalamma Temple</div>
+          <div class="muted-small">Kabbalu, Kanakapura Taluk, Ramanagara District</div>
+        </div>
+      </div>
+
+      <div class="contact-mini">
+        <span>Timings: <strong>6:00 AM – 7:30 PM</strong></span>
+        <a href="tel:9686883398">📞 9686883398</a>
+        <a href="https://wa.me/9686883398?text=Hello%20Sri%20Kabbalamma%20Temple" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner container" role="navigation" aria-label="Main navigation">
+      <a data-page="home" class="active">Home</a>
+      <a data-page="about">About</a>
+      <a data-page="puja">Puja Timings</a>
+      <a data-page="gallery">Gallery</a>
+      <a data-page="contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- PAGES: Home, About, Puja, Gallery, Contact (full) -->
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page active">
+    <section class="hero" aria-label="Temple banner">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <div class="hero-text">
+            <h1>Shree Kabbalamma Devasthana</h1>
+            <p class="muted">Sri Kabbalamma Temple is the ancient Shakti shrine of Kabbalu village, revered as the guardian deity (Grama Devathe). Rebuilt in 2015, the temple preserves a wooden idol behind the sanctum and a stone murti in worship today.</p>
+            <a class="call-btn" data-page="contact">Plan Your Visit</a>
+          </div>
+          <img src="https://famoustemplesofindia.com/wp-content/uploads/2024/03/Kabbalamma-Temple-Kanakapura-2.jpg" alt="Temple Image">
+        </div>
+
+        <div class="slide">
+          <div class="hero-text">
+            <h1>Devotion • Heritage • Community</h1>
+            <p class="muted">Sri Kabbalamma Temple stands as a symbol of devotion, upholding ancient heritage and uniting the community through festivals, sevas, rituals, and the blessings of Goddess Kabbalamma.</p>
+            <a class="call-btn" data-page="puja">Puja Timings</a>
+          </div>
+          <img src="https://tse4.mm.bing.net/th/id/OIP.gPZTRTYme59sGF_L-ccXzAHaEn?pid=ImgDet&w=474&h=295&rs=1&o=7&rm=3" alt="Devotees">
+        </div>
+
+        <div class="slide">
+          <div class="hero-text">
+            <h1>Kabbalamma Hill – A Sacred Path</h1>
+            <p class="muted">Kabbalamma Hill, also called Kabbaladurga, is a sacred hill believed to be blessed by Goddess Kabbalamma. Pilgrims visit this serene hill for divine energy, peaceful trekking, and breathtaking views of the surrounding valley.</p>
+            <a class="call-btn" data-page="gallery">View Gallery</a>
+          </div>
+          <img src="https://www.treksandtrails.org/system/images/000/436/134/878c1bd3d54338d029db530460d803db/original/kabbaladurga-trek-7.jpg?1597251820" alt="Hill">
+        </div>
+      </div>
+
+      <div class="ctrl" id="prev" style="left:18px">&#10094;</div>
+      <div class="ctrl" id="next" style="right:18px">&#10095;</div>
+    </section>
+
+    <main class="container">
+      <div class="grid">
+        <!-- Left column -->
+        <div>
+          <!-- About snippet -->
+          <section class="card">
+            <h2>About Sri Kabbalamma</h2>
+            <p class="muted">
+              Sri Kabbalamma Temple, located in Kabbalu village of Kanakapura Taluk, is a sacred Shakti shrine dedicated to Goddess Kabbalamma Devi. The temple was rebuilt in 2015, preserving its heritage and continuing centuries-old customs.
+            </p>
+
+            <div style="margin-top:12px" class="muted-small"><strong>Note:</strong> Large gatherings occur on Amavasya (new-moon) days and during the annual jathra.</div>
+
+            <div style="margin-top:14px" class="services" aria-hidden="false">
+              <div class="service">Daily Poojas</div>
+              <div class="service">Special Sevas</div>
+              <div class="service">Prasadam & Annadana</div>
+              <div class="service">Pilgrim Support</div>
+            </div>
+          </section>
+
+          <!-- Compact unique timings (home preview) -->
+          <section class="card timing-box" style="margin-top:18px">
+            <h2>Pooja Timings</h2>
+            <div class="day-strip" id="homeDayStrip"></div>
+            <div class="schedule-box">
+              <h3 id="homeDayTitle">Monday</h3>
+              <p id="homeDayTime">6:00 AM – 7:30 PM</p>
+              <div id="homeScheduleList"></div>
+            </div>
+          </section>
+
+          <!-- Gallery preview -->
+          <section class="card" style="margin-top:18px">
+            <h2>Gallery Preview</h2>
+            <div class="gallery-grid">
+              <img src="https://tse4.mm.bing.net/th/id/OIP.bK77I01o1AczYvewqqopZwHaF8?rs=1&pid=ImgDetMain&o=7" alt="Temple 1">
+              <img src="https://famoustemplesofindia.com/wp-content/uploads/2024/03/Kabbalamma-Temple-Kanakapura-2.jpg" alt="Temple 2">
+              <img src="https://www.treksandtrails.org/system/images/000/436/134/878c1bd3d54338d029db530460d803db/original/kabbaladurga-trek-7.jpg?1597251820" alt="Kalyani">
+            </div>
+          </section>
+        </div>
+
+        <!-- Right column (sidebar contact card) -->
+        <aside>
+          <div class="card sidebar-contact">
+            <h2>Contact & Visit</h2>
+            <div class="muted-small">Temple Trust (SKD Management)</div>
+
+            <div style="margin-top:8px">
+              <div><strong>Phone</strong></div>
+              <div><a href="tel:9686883398" class="call-btn">📞 9686883398</a></div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div><strong>WhatsApp</strong></div>
+              <div><a href="https://wa.me/9686883398?text=Hello%20Sri%20Kabbalamma%20Temple" target="_blank" class="call-btn">💬 Message on WhatsApp</a></div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div><strong>Address</strong></div>
+              <div class="muted">Kabbalu Grama, Sathanuru Hobli, Kanakapura Taluk, Ramanagara District - 562117</div>
+              <div style="margin-top:8px"><a class="muted-small" target="_blank" href="https://www.google.com/maps?q=Kabbalu+Grama,+Sathanuru+Hobli,+Kanakapura+Taluk,+Ramanagara+District+562117">Open in Google Maps →</a></div>
+            </div>
+
+            <div style="margin-top:12px">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1694.014445490503!2d77.3024027383956!3d12.501648696943052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baef8a7529527bf%3A0x5dd08cfa9b8d8462!2sShri%20Kabbalamma%20Devi%20Temple%20(Shri%20Kshetra%20Kabbalu)!5e1!3m2!1sen!2sin!4v1763471847617!5m2!1sen!2sin" width="330" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div style="margin-top:10px">
+              <a class="call-btn" data-page="contact">Plan Visit</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="page">
+    <div class="container">
+      <div class="card" style="max-width:var(--max-width);margin:0 auto">
+        <h2>About Sri Kabbalamma</h2>
+        <p class="muted"><strong>Overview:</strong> Sri Kabbalamma (Kabbalamma Devi) is the village Shakti deity of Kabbalu in Kanakapura Taluk, Ramanagara District. The temple serves as the guardian (grama-devathe) for nearby families and livestock.</p>
+
+        <p class="muted"><strong>History & Reconstruction:</strong> The old temple had fallen into disuse and was rebuilt and consecrated in <strong>2015</strong>. A wooden murti from the earlier shrine is preserved behind the sanctum while a stone murti is worshipped in the garbhagriha.</p>
+
+        <p class="muted"><strong>Rituals & Festivals:</strong> Daily poojas and special sevas are performed. Major festivals like Navaratri and the annual jathra draw devotees, with Amavasya (new-moon) days being especially important.</p>
+
+        <p class="muted"><strong>Landscape:</strong> The temple sits within a hollow-like valley surrounded by hills such as Kabbaladurga and Gayarelli, offering scenic views and devotional trekking routes.</p>
+
+        <p class="muted"><strong>Community Role:</strong> The temple trust (SKD Management) organizes rituals, supports community projects, and maintains facilities for pilgrims.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUJA TIMINGS PAGE (FULL) -->
+  <section id="puja" class="page">
+    <div class="container">
+      <div class="timing-full card" style="margin-bottom:18px">
+        <h2>Pooja Timings — Daily Schedule</h2>
+        <div class="day-strip" id="fullDayStrip" style="margin-top:10px"></div>
+
+        <div style="display:flex;gap:18px;margin-top:18px;align-items:flex-start">
+          <div style="flex:1">
+            <div class="schedule-box" id="fullScheduleCard">
+              <h3 id="fullDayTitle">Monday</h3>
+              <p id="fullDayTime">6:00 AM – 7:30 PM</p>
+              <div id="fullScheduleList" style="margin-top:12px"></div>
+            </div>
+          </div>
+
+          <aside style="width:320px">
+            <div class="card contact-details">
+              <h3 style="margin:0 0 8px;color:#000">Visitor Info</h3>
+              <div><strong>Open Hours</strong> — 6:00 AM – 7:30 PM</div>
+              <div style="margin-top:8px"><strong>Phone</strong> — <a href="tel:9686883398">9686883398</a></div>
+              <div style="margin-top:8px"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.028891101243!2d77.30111527438751!3d12.501648687772203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baef8a7529527bf%3A0x5dd08cfa9b8d8462!2sShri%20Kabbalamma%20Devi%20Temple%20(Shri%20Kshetra%20Kabbalu)!5e1!3m2!1sen!2sin!4v1763474991326!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+              <div style="margin-top:8px"><a class="call-btn" data-page="contact">Sevas & Bookings</a></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PAGE -->
+  <section id="gallery" class="page">
+    <div class="container">
+      <div class="card" style="max-width:var(--max-width);margin:0 auto">
+        <h2>Photo Gallery</h2>
+        <div class="gallery-grid" style="margin-top:12px">
+          <img src="https://tfiglobalnews.com/wp-content/uploads/2022/12/Kabbalamma-Temple-entrance.jpg" alt="">
+          <img src="https://famoustemplesofindia.com/wp-content/uploads/2024/03/Kabbalamma-Temple-Kanakapura-2.jpg" alt="">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.O1DqEPbBVeK7Z5K48fHjGAHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+          <img src="https://th.bing.com/th/id/OIP.dC8b1pPWkLrL--cjGU8WDwHaEK?w=294&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="">
+          <img src="https://th.bing.com/th/id/R.d29cfe8aa617827ba0aea8ea0bc28f30?rik=RMK74cTcvEREDg&riu=http%3a%2f%2fmycameralog.com%2fwp-content%2fuploads%2f2016%2f07%2fIMG_1095.jpg&ehk=kfxOm0rpvkROKMnC5tNl7eHhxGzPSULNQmruCa%2fucXw%3d&risl=&pid=ImgRaw&r=0" alt="">
+          <img src="https://www.treksandtrails.org/system/images/000/436/134/878c1bd3d54338d029db530460d803db/original/kabbaladurga-trek-7.jpg?1597251820" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE (FULL) -->
+  <section id="contact" class="page">
+    <section class="contact-hero">
+      <div class="contact-overlay">
+        <div class="contact-form-wrap container">
+          <h2 class="contact-heading"><span style="color:var(--orange)">REQUEST</span> A CALL BACK.</h2>
+
+          <form id="contactForm" class="contact-form">
+            <input type="text" id="cf_name" placeholder="First name *" required>
+            <input type="email" id="cf_email" placeholder="Email *" required>
+            <input type="text" id="cf_phone" placeholder="Phone *" required>
+            <textarea id="cf_message" placeholder="Your Message *" required></textarea>
+
+            <button type="submit" class="submit-btn">Submit →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-details">
+      <div class="container">
+        <h2>Contact Details</h2>
+        <div style="margin-top:10px">📞 Phone: <strong><a href="tel:9686883398">9686883398</a></strong></div>
+        <div style="margin-top:8px">📍 Address: Kabbalu Grama, Sathanuru Hobli, Kanakapura Taluk, Ramanagara District - 562117</div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3388.028891101243!2d77.30111527438751!3d12.501648687772203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baef8a7529527bf%3A0x5dd08cfa9b8d8462!2sShri%20Kabbalamma%20Devi%20Temple%20(Shri%20Kshetra%20Kabbalu)!5e1!3m2!1sen!2sin!4v1763474991326!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </section>
+
+  <!-- FOOTER (visible on all pages) -->
+  <footer>
+    <div class="footer-inner container">
+      <div>© <span id="year"></span> Sri Kabbalamma Temple — Kabbalu</div>
+      <div class="socials"><a href="https://wa.me/9686883398?text=Hello%20Sri%20Kabbalamma%20Temple" target="_blank">WhatsApp</a></div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ACTIONS -->
+  <a class="float-wa" href="https://wa.me/9686883398?text=Hello%20Sri%20Kabbalamma%20Temple" target="_blank" aria-label="WhatsApp">💬</a>
+  <a class="float-phone" href="tel:9686883398" aria-label="Call Temple">📞</a>
+
+<script>
+/* ---------- Page switching ---------- */
+const navLinks = document.querySelectorAll('.nav-inner [data-page]');
+function showPage(name){
+  // activate nav
+  document.querySelectorAll('.nav-inner a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-page') === name);
+  });
+  // show correct page
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById(name);
+  if(el) el.classList.add('active');
+  // scroll top
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+// wire nav clicks
+document.querySelectorAll('.nav-inner a').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const p = a.getAttribute('data-page');
+    if(p){ e.preventDefault(); showPage(p); }
+  });
+});
+// wire call-btns that have data-page
+document.querySelectorAll('.call-btn[data-page], .call-btn[data-page]').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const p = btn.getAttribute('data-page');
+    if(p){ e.preventDefault(); showPage(p); }
+  });
+});
+
+/* set initial active nav attribute for non-data links too */
+document.querySelectorAll('.nav-inner a').forEach(a=>{
+  if(!a.getAttribute('data-page')){
+    // for compatibility (if href used) - ignore here
+  }
+});
+
+/* ---------- Slider ---------- */
+(function(){
+  const slides = document.getElementById('slides');
+  const total = 3;
+  let idx = 0;
+  document.getElementById('next').addEventListener('click', ()=>{ idx = (idx+1)%total; slides.style.transform = `translateX(-${idx*100}%)`; });
+  document.getElementById('prev').addEventListener('click', ()=>{ idx = (idx-1+total)%total; slides.style.transform = `translateX(-${idx*100}%)`; });
+  let auto = setInterval(()=>{ idx = (idx+1)%total; slides.style.transform = `translateX(-${idx*100}%)`; }, 5000);
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('mouseenter', ()=> clearInterval(auto));
+  hero.addEventListener('mouseleave', ()=> auto = setInterval(()=>{ idx = (idx+1)%total; slides.style.transform = `translateX(-${idx*100}%)`; }, 5000));
+})();
+
+/* ---------- Timings data & UI (home compact & puja full) ---------- */
+const week = [
+  {day:"Monday",short:"Mon",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Pooja (Archana)","12:30 PM — Midday Aarthi","06:00 PM — Mangalarathi"]},
+  {day:"Tuesday",short:"Tue",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Pooja","01:00 PM — Special Seva","06:00 PM — Evening Aarthi"]},
+  {day:"Wednesday",short:"Wed",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Pooja","11:30 AM — Mahamangalarathi","06:00 PM — Evening Darshan"]},
+  {day:"Thursday",short:"Thu",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Abhisheka","02:00 PM — Special Seva","06:00 PM — Aarthi"]},
+  {day:"Friday",short:"Fri",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Pooja","01:00 PM — Maha Pooja","06:00 PM — Mangalarathi"]},
+  {day:"Saturday",short:"Sat",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Darshan","12:00 PM — Annadana","06:00 PM — Evening Aarthi"]},
+  {day:"Sunday",short:"Sun",time:"6:00 AM – 7:30 PM",items:["06:00 AM — Morning Abhisheka","05:00 PM — Special Program (selected Sundays)","06:45 PM — Mangalarathi"]}
+];
+
+function buildDayStrip(containerId, titleId, timeId, listId, chipSize='72px'){
+  const strip = document.getElementById(containerId);
+  week.forEach((d,i)=>{
+    const chip = document.createElement('div');
+    chip.className = 'day-chip';
+    chip.style.width = chipSize; chip.style.height = chipSize;
+    chip.innerText = d.short;
+    chip.addEventListener('click', ()=> showDay(i, titleId, timeId, listId));
+    if(i===0) chip.classList.add('active');
+    strip.appendChild(chip);
+  });
+  showDay(0, titleId, timeId, listId);
+}
+
+function showDay(i, titleId, timeId, listId){
+  const chips = document.querySelectorAll('#' + (titleId==='homeDayTitle' ? 'homeDayStrip' : (titleId==='fullDayTitle' ? 'fullDayStrip' : ''))) ;
+  // remove active globally for both strips
+  document.querySelectorAll('.day-chip').forEach(c=>c.classList.remove('active'));
+  // add active to both corresponding chip lists (they share same number order)
+  const allChips = document.querySelectorAll('.day-chip');
+  if(allChips[i]) allChips[i].classList.add('active');
+
+  document.getElementById(titleId).textContent = week[i].day;
+  document.getElementById(timeId).textContent = week[i].time;
+  const list = document.getElementById(listId);
+  list.innerHTML = '';
+  week[i].items.forEach(it=>{
+    const div = document.createElement('div');
+    div.className = (listId==='fullScheduleList') ? 'schedule-item' : 'schedule-item';
+    div.textContent = it;
+    list.appendChild(div);
+  });
+}
+
+/* Build home compact and puja full day strips */
+buildDayStrip('homeDayStrip','homeDayTitle','homeDayTime','homeScheduleList','72px');
+buildDayStrip('fullDayStrip','fullDayTitle','fullDayTime','fullScheduleList','90px');
+
+/* ---------- Contact form (client-side, shows success) ---------- */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('cf_name').value.trim();
+  const email = document.getElementById('cf_email').value.trim();
+  const phone = document.getElementById('cf_phone').value.trim();
+  const msg = document.getElementById('cf_message').value.trim();
+
+  if(!name || !email || !phone || !msg){
+    alert('Please fill all fields.');
+    return;
+  }
+
+  // You can replace this with AJAX to your server endpoint to send email or store requests.
+  // For now we show a confirmation and reset the form.
+  alert('Thank you, ' + name + '! Your request has been received. We will contact you shortly.');
+  this.reset();
+  // Optionally navigate to home after submit:
+  showPage('home');
+});
+
+/* ---------- Utilities ---------- */
+// Show a page by id (used by nav data-page attributes)
+function showPage(id){
+  // activate nav link
+  document.querySelectorAll('.nav-inner a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-page') === id);
+  });
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  // show requested
+  const target = document.getElementById(id);
+  if(target) target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+// wire nav links (support both nav-inner a and any elements with data-page)
+document.querySelectorAll('[data-page]').forEach(el=>{
+  el.addEventListener('click', (e)=>{
+    const page = el.getAttribute('data-page');
+    if(page){ e.preventDefault(); showPage(page); }
+  });
+});
+
+// set the current year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
